@@ -4,8 +4,11 @@
    ========================================================= */
 @import url("https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@400;500;700&display=swap");
 
+/* ==========================================================
+      1. Переменные тем
+      ========================================================== */
+
 :root {
-  /* Light Theme */
   --primary: #c4102f;
   --accent: #c4102f;
   --bright: #ff8fa0;
@@ -36,6 +39,10 @@
   --grid: rgba(255, 92, 117, 0.1);
 }
 
+/* ==========================================================
+      2. Общие стили и типографика
+      ========================================================== */
+
 body {
   background-color: var(--background);
   color: var(--text);
@@ -50,16 +57,6 @@ body {
   color: var(--on-bright);
 }
 
-h1,
-h2,
-h3,
-h4,
-h5,
-h6 {
-  font-family: var(--font-heading);
-  line-height: 1.6;
-}
-
 h2 {
   color: var(--primary);
   font-size: clamp(1.8rem, 5vw, 3.2rem);
@@ -72,11 +69,24 @@ h2 {
   text-shadow: 3px 3px 0 #ff8fa0;
 }
 
-/* ---------- Header ---------- */
-header {
-  background-color: var(--surface);
-  border-bottom: 4px solid var(--line);
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-heading);
+  line-height: 1.25;
 }
+
+h2,
+[data-theme="light"] h2 {
+  text-shadow: none;
+}
+
+/* ==========================================================
+      3. Шапка: логотип и переключатель темы
+      ========================================================== */
 
 .logo {
   height: 36px;
@@ -87,6 +97,7 @@ header {
 img.logo {
   content: url("../img/logo-light.svg");
 }
+
 [data-theme="dark"] img.logo {
   content: url("../img/logo-dark.svg");
 }
@@ -110,6 +121,7 @@ img.logo {
   background: var(--bright);
   color: var(--on-bright);
 }
+
 .theme-toggle:active {
   transform: translate(4px, 4px);
   box-shadow: none;
@@ -120,7 +132,16 @@ img.logo {
   display: none;
 }
 
-/* ---------- Hero ---------- */
+header {
+  background-color: var(--surface);
+  border-bottom: 4px solid var(--line);
+  border-bottom-width: 5px;
+}
+
+/* ==========================================================
+      4. Hero-баннер
+      ========================================================== */
+
 .hero,
 .hero-banner {
   position: relative;
@@ -143,25 +164,6 @@ img.logo {
   text-align: center;
 }
 
-/* зелёная тонировка и пиксельная сетка */
-.hero::before,
-.hero-banner::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: repeating-linear-gradient(
-      0deg,
-      rgba(0, 0, 0, 0.25) 0 2px,
-      transparent 2px 6px
-    ),
-    repeating-linear-gradient(
-      90deg,
-      rgba(0, 0, 0, 0.15) 0 2px,
-      transparent 2px 6px
-    ),
-    linear-gradient(rgba(4, 40, 14, 0.7), rgba(8, 90, 34, 0.7));
-}
-
 .hero .container,
 .hero-content {
   position: relative;
@@ -174,20 +176,29 @@ img.logo {
   text-shadow: 5px 5px 0 #16060a;
 }
 
-/* "диалоговое окно" из игры */
+.hero::before,
+.hero-banner::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(196, 16, 47, 0.82);
+}
+
 .hero-content {
   margin: 0 1rem;
   padding: 2.5rem clamp(0.75rem, 4vw, 3.5rem);
-  background: rgba(3, 22, 9, 0.85);
-  border: 6px solid #ff8fa0;
-  box-shadow: 0 0 0 6px #16060a, 14px 14px 0 6px rgba(0, 0, 0, 0.5);
+  background: #fff3ee;
+  color: #16060a;
+  border: 5px solid #16060a;
+  box-shadow: 16px 16px 0 #16060a;
+  transform: rotate(-1deg);
 }
 
 .hero-content h2 {
-  font-size: clamp(1.5rem, 6.5vw, 4rem);
-  color: #fff;
-  text-shadow: 4px 4px 0 #e5183f, 8px 8px 0 #16060a;
   margin-bottom: 1.75rem;
+  color: #16060a;
+  font-size: clamp(1.8rem, 7.5vw, 5.5rem);
+  text-shadow: 0.06em 0.06em 0 #ff8fa0;
 }
 
 .hero-content p {
@@ -195,23 +206,65 @@ img.logo {
   color: #16060a;
   line-height: 1.3;
   margin-bottom: 0.5rem;
+  font-weight: 700;
 }
 
-/* ---------- Sections ---------- */
-.device-section,
-.countries,
-.advantages,
-.contact {
-  padding: 120px 0;
+.hero-banner .hero-content {
+  max-width: 900px;
+}
+
+.hero-banner .hero-content h2 {
+  font-size: clamp(1.6rem, 5.5vw, 4.2rem);
+  line-height: 1.4;
+  margin: 0;
+  text-shadow: none;
+  text-wrap: balance;
+}
+
+.hero-content h2 span {
+  display: inline-block;
+  padding: 0 0.25em;
+  background: #e5183f;
+  color: #fff;
+  border: 4px solid #16060a;
+  box-shadow: 6px 6px 0 #16060a;
+}
+
+.hero-content h2 small {
+  display: block;
+  margin-top: 1rem;
+  font-size: max(0.45em, 1rem);
+}
+
+/* ==========================================================
+      5. Общее для секций
+      ========================================================== */
+
+.section-heading {
+  margin-bottom: 4rem;
+}
+
+/* заголовки секций на цветной плашке */
+.section-heading h2 {
+  display: inline-block;
+  padding: 0.35em 0.6em;
+  background: #e5183f;
+  color: #fff;
+  border: 4px solid var(--line);
+  box-shadow: 8px 8px 0 var(--shadow);
+  transform: rotate(-1.5deg);
 }
 
 .countries,
 .contact {
   background-color: var(--background);
-  background-image: linear-gradient(var(--grid) 2px, transparent 2px),
-    linear-gradient(90deg, var(--grid) 2px, transparent 2px);
-  background-size: 32px 32px;
+  background-image: radial-gradient(var(--grid) 3px, transparent 3px);
+  background-size: 28px 28px;
 }
+
+/* ==========================================================
+      6. Блок "Any Device": карточки Terms / Privacy
+      ========================================================== */
 
 .device-section h4 {
   color: var(--text-light);
@@ -227,14 +280,10 @@ img.logo {
   text-transform: uppercase;
 }
 
-.section-heading {
-  margin-bottom: 4rem;
-}
 .countries h2 {
   margin-bottom: 3rem;
 }
 
-/* ---------- Countries ---------- */
 .countries img {
   width: 100px;
   height: auto;
@@ -290,7 +339,30 @@ img.logo {
   box-shadow: 0 0 0 3px #16060a;
 }
 
-/* ---------- Advantages ---------- */
+.policy-icon {
+  display: inline-block;
+  font-size: 3.5rem;
+  line-height: 1;
+  margin-bottom: 1.25rem;
+  color: var(--primary);
+}
+
+.country-link:hover .policy-icon,
+.country-link:focus-visible .policy-icon {
+  color: var(--on-bright);
+}
+
+/* ==========================================================
+      7. Блок преимуществ
+      ========================================================== */
+
+.device-section,
+.countries,
+.advantages,
+.contact {
+  padding: 120px 0;
+}
+
 .advantages {
   background-color: var(--surface);
   border-top: 4px solid var(--line);
@@ -298,7 +370,6 @@ img.logo {
 }
 
 .advantages h2 {
-  color: var(--accent);
   margin-bottom: 1.5rem;
 }
 
@@ -324,15 +395,6 @@ img.logo {
   box-shadow: 12px 12px 0 var(--shadow);
 }
 
-.advantage-item h4 {
-  color: var(--primary);
-  font-size: 1.15rem;
-  text-transform: uppercase;
-  margin-bottom: 1rem;
-  padding-bottom: 0.75rem;
-  border-bottom: 4px dashed var(--shadow);
-}
-
 .advantage-item p {
   color: var(--text-light);
   font-size: 1.1rem;
@@ -344,21 +406,37 @@ img.logo {
   color: var(--accent);
 }
 
-/* ---------- Contact ---------- */
+.advantages .col-md-4:nth-child(1) .advantage-item {
+  rotate: -1deg;
+}
+
+.advantages .col-md-4:nth-child(3) .advantage-item {
+  rotate: 1deg;
+}
+
+.advantage-item h4 {
+  color: var(--primary);
+  font-size: 1.15rem;
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 4px solid var(--line);
+}
+
+.advantages .section-heading h4 {
+  color: var(--text);
+  font-size: clamp(1.1rem, 2.6vw, 1.6rem);
+  text-transform: uppercase;
+  margin: 2rem 0 0.75rem;
+}
+
+/* ==========================================================
+      8. Контакты
+      ========================================================== */
+
 .contact {
   position: relative;
   overflow: hidden;
-}
-
-.contact-content {
-  max-width: 600px;
-  margin: 0 auto;
-  padding: 2.5rem 1.5rem;
-  text-align: center;
-  background: #ff8fa0;
-  color: #16060a;
-  border: 6px solid #16060a;
-  box-shadow: 12px 12px 0 var(--shadow);
 }
 
 .contact-content h5 {
@@ -388,7 +466,29 @@ img.logo {
   margin-bottom: 1rem;
 }
 
-/* ---------- Footer ---------- */
+.contact-content {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 2.5rem 1.5rem;
+  text-align: center;
+  border: 6px solid #16060a;
+  box-shadow: 12px 12px 0 var(--shadow);
+  background: #e5183f;
+  color: #fff;
+  transform-origin: center;
+  rotate: 1deg;
+}
+
+.contact-content h5,
+.contact-content a,
+.contact-content .contact-icon {
+  color: #fff;
+}
+
+/* ==========================================================
+      9. Футер
+      ========================================================== */
+
 footer {
   background: var(--surface);
   border-top: 4px solid var(--line);
@@ -410,7 +510,10 @@ footer .container > div {
   }
 }
 
-/* ---------- Buttons ---------- */
+/* ==========================================================
+      10. Кнопки и signup (другие страницы)
+      ========================================================== */
+
 .btn-primary,
 .signup-section a {
   display: inline-block;
@@ -479,7 +582,16 @@ footer .container > div {
   }
 }
 
-/* ---------- Forms ---------- */
+.btn-primary,
+.signup-section a,
+.signup-section a:visited {
+  color: #16060a;
+}
+
+/* ==========================================================
+      11. Формы (другие страницы)
+      ========================================================== */
+
 .contact-form {
   background-color: var(--surface);
 }
@@ -525,7 +637,10 @@ footer .container > div {
   transform: none;
 }
 
-/* ---------- Country select / dropdown ---------- */
+/* ==========================================================
+      12. Выбор страны (другие страницы)
+      ========================================================== */
+
 .country-select,
 .country-dropdown .btn {
   background-color: var(--panel);
@@ -606,10 +721,14 @@ footer .container > div {
   flex-shrink: 0;
 }
 
-/* ---------- Terms & Conditions ---------- */
+/* ==========================================================
+      13. Terms & Conditions
+      ========================================================== */
+
 .terms-section {
   background-color: var(--background);
 }
+
 .terms-wrapper {
   color: var(--text);
 }
@@ -639,6 +758,7 @@ footer .container > div {
 .terms-content p {
   margin-bottom: 1.2rem;
 }
+
 .terms-content br {
   margin-bottom: 10px;
 }
@@ -652,13 +772,16 @@ footer .container > div {
 .terms-content p strong {
   display: inline-block;
 }
+
 .terms-content p b {
   color: var(--primary);
 }
+
 .terms-content a {
   color: var(--primary);
   text-decoration: underline;
 }
+
 .terms-content a:hover {
   background: var(--bright);
   color: var(--on-bright);
@@ -682,6 +805,7 @@ footer .container > div {
 .contact-info p:last-child {
   margin-bottom: 0;
 }
+
 .contact-info p:hover {
   background: var(--surface);
 }
@@ -698,6 +822,10 @@ footer .container > div {
 .text-muted {
   color: var(--text-light) !important;
 }
+
+/* ==========================================================
+      14. Адаптивность и анимации
+      ========================================================== */
 
 @media (max-width: 768px) {
   .country-dropdown .btn {
@@ -719,137 +847,4 @@ footer .container > div {
     animation: none !important;
     transition: none !important;
   }
-}
-
-/* =========================================================
-      Необрутализм: плоские блоки, чёрный контур, лёгкий наклон
-      ========================================================= */
-h1,
-h2,
-h3,
-h4,
-h5,
-h6 {
-  line-height: 1.25;
-}
-h2,
-[data-theme="light"] h2 {
-  text-shadow: none;
-}
-
-header {
-  border-bottom-width: 5px;
-}
-
-/* заголовки секций на цветной плашке */
-.section-heading h2 {
-  display: inline-block;
-  padding: 0.35em 0.6em;
-  background: #e5183f;
-  color: #fff;
-  border: 4px solid var(--line);
-  box-shadow: 8px 8px 0 var(--shadow);
-  transform: rotate(-1.5deg);
-}
-
-.hero::before,
-.hero-banner::before {
-  background: rgba(196, 16, 47, 0.82);
-}
-
-.hero-content {
-  background: #fff3ee;
-  color: #16060a;
-  border: 5px solid #16060a;
-  box-shadow: 16px 16px 0 #16060a;
-  transform: rotate(-1deg);
-}
-
-.hero-content h2 {
-  color: #16060a;
-  font-size: clamp(1.8rem, 7.5vw, 5.5rem);
-  text-shadow: 0.06em 0.06em 0 #ff8fa0;
-}
-
-.hero-content p {
-  font-weight: 700;
-}
-
-.countries,
-.contact {
-  background-image: radial-gradient(var(--grid) 3px, transparent 3px);
-  background-size: 28px 28px;
-}
-
-.advantages .col-md-4:nth-child(1) .advantage-item {
-  rotate: -1deg;
-}
-.advantages .col-md-4:nth-child(3) .advantage-item {
-  rotate: 1deg;
-}
-
-.advantage-item h4 {
-  border-bottom: 4px solid var(--line);
-}
-
-.contact-content {
-  background: #e5183f;
-  color: #fff;
-  transform-origin: center;
-  rotate: 1deg;
-}
-
-.contact-content h5,
-.contact-content a,
-.contact-content .contact-icon {
-  color: #fff;
-}
-
-.btn-primary,
-.signup-section a,
-.signup-section a:visited {
-  color: #16060a;
-}
-
-.policy-icon {
-  display: inline-block;
-  font-size: 3.5rem;
-  line-height: 1;
-  margin-bottom: 1.25rem;
-}
-
-.policy-icon {
-  color: var(--primary);
-}
-
-.country-link:hover .policy-icon,
-.country-link:focus-visible .policy-icon {
-  color: var(--on-bright);
-}
-
-.hero-banner .hero-content {
-  max-width: 900px;
-}
-
-.hero-banner .hero-content h2 {
-  font-size: clamp(1.6rem, 5.5vw, 4.2rem);
-  line-height: 1.4;
-  margin: 0;
-  text-shadow: none;
-  text-wrap: balance;
-}
-
-.hero-content h2 span {
-  display: inline-block;
-  padding: 0 0.25em;
-  background: #e5183f;
-  color: #fff;
-  border: 4px solid #16060a;
-  box-shadow: 6px 6px 0 #16060a;
-}
-
-.hero-content h2 small {
-  display: block;
-  margin-top: 1rem;
-  font-size: max(0.45em, 1rem);
 }
