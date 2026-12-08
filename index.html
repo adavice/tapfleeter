@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tapfleeter</title>
+    <link rel="icon" type="image/x-icon" href="./favicon.png">
+    <link href="https://fonts.googleapis.com/css2?family=Varela+Round&family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/lipis/flag-icons@6.11.0/css/flag-icons.min.css">
+    
+    <link href="./css/style.css" rel="stylesheet">
+    <script src="./node_modules/gsap/dist/gsap.min.js"></script>
+    <script src="./node_modules/gsap/dist/ScrollTrigger.min.js"></script>
+    <script src="./js/theme.js"></script>
+    <script src="./js/animations.js"></script>
+</head>
+<body>
+    <header class="container-fluid py-3">
+        <div class="container d-flex justify-content-between align-items-center">
+            <img src="./img/logo-dark.svg" alt="Tapfleeter" class="logo">
+            <button id="theme-toggle" class="theme-toggle">
+                <i class="bi bi-sun-fill light-icon"></i>
+                <i class="bi bi-moon-fill dark-icon"></i>
+            </button>
+        </div>
+    </header>
+
+    <section class="hero-banner">
+        <div class="hero-content">
+            <h2>Your place for <span>enjoyable</span> <small>online experiences</small></h2>
+        </div>
+    </section>
+
+    <section class="device-section countries py-5">
+        <div class="container text-center section-heading">
+            <h2>Any Device! Any time!</h2>
+            <h4>Subscribe to our service and have fun on any device at any time!</h4>
+        </div>
+        <div class="container text-center section-heading">
+            <div data-gsap="stagger" class="row g-4 mt-4 justify-content-center">
+                <div class="col-6 col-md-3">
+                    <a href="./terms.html" class="country-link">
+                        <i class="bi bi-file-earmark-text policy-icon" aria-hidden="true"></i>
+                        <h5>Terms &amp; Conditions</h5>
+                    </a>
+                </div>
+                <div class="col-6 col-md-3">
+                    <a href="./privacy.html" class="country-link">
+                        <i class="bi bi-shield-lock policy-icon" aria-hidden="true"></i>
+                        <h5>Privacy Policy</h5>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="advantages py-5">
+        <div class="container text-center section-heading" data-gsap="from-bottom">
+            <h2>Our Advantages</h2>
+            <h4>The Experience You Deserve</h4>
+            <h5>Enjoy a convenient online destination built around digital entertainment.</h5>
+        </div>
+        <div class="container">
+            <div class="row g-4" data-gsap="stagger">
+                <div class="col-md-4">
+                    <div class="advantage-item">
+                        <h4><i class="bi bi-collection-fill me-2"></i>One Convenient Place</h4>
+                        <p>Find everything you need for an enjoyable online experience without jumping between multiple websites.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="advantage-item">
+                        <h4><i class="bi bi-compass-fill me-2"></i>Smooth Navigation</h4>
+                        <p>Explore the platform with ease thanks to a clean layout and simple navigation.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="advantage-item">
+                        <h4><i class="bi bi-clock-fill me-2"></i>Flexible Access</h4>
+                        <p>Enjoy our services at your own pace and whenever it works best for you.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="contact">
+        <div class="container">
+            <div class="contact-content" data-gsap="from-bottom">
+                <i class="bi bi-envelope-paper-heart contact-icon"></i>
+                <h5>Contact us at
+                </h5>
+                <a href="mailto:support@tapfleeter.com">
+                    support@tapfleeter.com
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <footer class="py-4">
+        <div class="container">
+            <div>
+                <img src="./img/logo-dark.svg" alt="Tapfleeter" class="logo">
+                <p class="mb-0">© All Rights Reserved. Tapfleeter.</p>
+            </div>
+        </div>
+    </footer>
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
