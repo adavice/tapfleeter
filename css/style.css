@@ -230,8 +230,7 @@ header {
   transform: rotate(-1.5deg);
 }
 
-.countries,
-.contact {
+.countries {
   background-color: var(--background);
   background-image: radial-gradient(var(--grid) 3px, transparent 3px);
   background-size: 28px 28px;
@@ -329,7 +328,7 @@ header {
   padding: 120px 0;
 }
 
-.advantages {
+.advantages, .contact {
   background-color: var(--surface);
   border-top: 4px solid var(--line);
   border-bottom: 4px solid var(--line);
